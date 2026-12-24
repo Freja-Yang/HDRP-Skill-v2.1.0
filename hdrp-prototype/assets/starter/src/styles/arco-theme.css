@@ -1,0 +1,24 @@
+/* ==========================================================================
+   arco-theme.css — Arco Design CSS 变量 → HDRP 主色阶映射
+   原理：arco.css 以 RGB 三元组提供 --arcoblue-1..10（--primary-* 均引用 arcoblue）。
+   对齐来源：Figma《Pangea Design PC Components》Variables · Primary
+     primary-1 #E8FFFB / primary-3 #79DDD1 / primary-5 #22BBB3
+     primary-6 #00AAA6（基准）/ primary-7 #009093（active）
+   Arco 语义槽位：底色=6，hover=5，active=7，浅底/焦点=1~3。
+   未在 Figma Variables 中出现的 2/4/8/9/10 槽位只做最近已知色别名，不新增色值。
+   允许写死十六进制的文件之一（三元组来自 tokens.css 的 Figma 实测值）。
+   注：仅覆盖亮色主题；暗色主题本 Skill 不支持（SKILL.md 边界）。
+   ========================================================================== */
+
+:root {
+  --arcoblue-1: 232, 255, 251;   /* = primary-1 #E8FFFB */
+  --arcoblue-2: 232, 255, 251;   /* 别名 → primary-1 */
+  --arcoblue-3: 121, 221, 209;   /* = primary-3 #79DDD1 */
+  --arcoblue-4: 34, 187, 179;    /* 别名 → primary-5 #22BBB3 */
+  --arcoblue-5: 34, 187, 179;    /* = primary-5 #22BBB3（Arco hover 槽位） */
+  --arcoblue-6: 0, 170, 166;     /* = primary-6 #00AAA6（基准） */
+  --arcoblue-7: 0, 144, 147;     /* = primary-7 #009093（Arco active 槽位） */
+  --arcoblue-8: 0, 144, 147;     /* 别名 → primary-7（低频） */
+  --arcoblue-9: 0, 144, 147;     /* 别名 → primary-7（低频） */
+  --arcoblue-10: 29, 33, 41;     /* = gray-10 / text-1 #1D2129（低频） */
+}

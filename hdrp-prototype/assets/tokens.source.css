@@ -1,0 +1,207 @@
+/* ==========================================================================
+   tokens.source.css — HDRP 设计令牌 v2.1 快照（与 starter/src/styles/tokens.css 同源）
+   用途：只读比对 / 设计交付存档；实际运行工程使用 assets/starter/src/styles/tokens.css
+   权威来源：Figma《数字化研发平台典型页面》
+   https://www.figma.com/design/eK4xHSGh9Wotso2P8eiizt
+   兼容：颜色 / 字体 Variables 与《Pangea Design PC Components》一致
+   说明：
+   - 只记录从文件 Variables 实测到的色阶（primary 1/3/5/6/7 与 neutral 1~10、语义 1~7）。
+   - 主色实心按钮、顶栏、选中态均按设计系统原值使用 primary-6，不再自行压深。
+   - 字体只保留设计稿出现的 3 档：12/20、14/22、16/24（含 400/600）。
+   ========================================================================== */
+
+:root {
+  /* ---------- 品牌主色（Figma Variables · Primary） ---------- */
+  --brand-1: #E8FFFB;   /* primary-1：选中底 / 浅底 */
+  --brand-3: #79DDD1;   /* primary-3：浅描边 / 弱强调 */
+  --brand-5: #22BBB3;   /* primary-5：hover */
+  --brand-6: #00AAA6;   /* primary-6：品牌基准（主按钮、顶栏、选中文字/竖条） */
+  --brand-7: #009093;   /* primary-7：active / 浅底上的强调文字 */
+
+  /* ---------- 中性灰阶（Figma Variables · Gray / Fill / Border / Text） ---------- */
+  --gray-1: #F7F8FA;    /* fill-1：表头底 / 侧栏搜索底 / 行 hover */
+  --gray-2: #F2F3F5;    /* fill-2：输入底 / 禁用底 / 页签 hover */
+  --gray-3: #E5E6EB;    /* fill-3 / border-2：分割线 / 控件边框 */
+  --gray-4: #C9CDD4;    /* fill-4 / border-3 / text-4：禁用文字 / 装饰描边 */
+  --gray-6: #86909C;    /* text-3：辅助/说明文字 */
+  --gray-8: #4E5969;    /* text-2 / fill-5：正文 / 表格 / 标签 */
+  --gray-10: #1D2129;   /* text-1：标题 / 强调 */
+  --white: #FFFFFF;
+
+  /* ---------- 语义色（Figma Variables · Danger / Success / Warning / Info） ---------- */
+  --success: #00B42A;
+  --success-bg: #E8FFEA;
+  --success-text: #009A29;
+  --success-text-on-subtle: #009A29;
+  --warning: #FF7D00;
+  --warning-bg: #FFF7E8;
+  --warning-text: #D25F00;
+  --warning-text-on-subtle: #D25F00;
+  --danger: #F53F3F;
+  --danger-bg: #FFECE8;
+  --danger-text: #CB272D;
+  --info: #165DFF;
+  --info-bg: #E8F3FF;
+  --link: var(--brand-6);
+
+  /* ---------- 语义别名（业务直接用这些） ---------- */
+  --color-text-primary: var(--gray-10);
+  --color-text-regular: var(--gray-8);
+  --color-text-secondary: var(--gray-6);
+  --color-text-weak: var(--color-text-secondary);
+  --color-text-disabled: var(--gray-4);
+  --color-text-inverse: #FFFFFF;
+
+  --color-page-bg: var(--white);
+  --color-surface: var(--white);
+  --color-surface-alt: var(--gray-1);
+  --color-fill: var(--gray-1);
+  --color-fill-strong: var(--gray-2);
+  --color-border: var(--gray-3);
+  --color-border-strong: var(--gray-4);
+
+  --color-primary: var(--brand-6);
+  --color-primary-hover: var(--brand-5);
+  --color-primary-active: var(--brand-7);
+  --color-primary-fill: var(--brand-6);        /* 实心按钮 / 顶栏 = primary-6 */
+  --color-primary-fill-hover: var(--brand-5);
+  --color-primary-fill-active: var(--brand-7);
+  --color-primary-subtle: var(--brand-1);
+  --color-primary-text: var(--brand-6);        /* 链接 / 选中文字 */
+  --color-primary-text-on-subtle: var(--brand-7);
+
+  --color-mask: rgba(0, 0, 0, 0.45);
+
+  /* ---------- 字体族（Figma Variables · Typography） ---------- */
+  --font-family-cn: "PingFang SC", -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-family-num: "Nunito Sans", "PingFang SC", -apple-system, sans-serif;
+  --font-family-base: var(--font-family-cn);
+
+  /* ---------- 字号阶梯（3 档，来自 Figma：12/20、14/22、16/24） ---------- */
+  --font-caption: 12px;  --leading-caption: 20px;  /* 说明 / 时间 / 辅助信息 */
+  --font-body: 14px;     --leading-body: 22px;     /* 正文 / 表格 / 控件 */
+  --font-title: 16px;    --leading-title: 24px;    /* 页面标题 / 区块标题 / 弹窗标题 */
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --font-num-weight: 600;
+
+  /* ---------- 间距（4px 基准；20px 用于顶栏左右与侧栏搜索左右） ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ---------- 圆角（4 档） ---------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 999px;
+
+  /* ---------- 阴影 / 焦点 ---------- */
+  --shadow-pop: 0 4px 10px 0 rgba(0, 0, 0, 0.10);
+  --focus-shadow: 0 0 0 3px rgba(0, 170, 166, 0.14);
+  --focus-ring: 2px solid var(--brand-6);
+  --focus-offset: 2px;
+
+  /* ---------- App Shell（Figma 1:733 实测） ---------- */
+  --shell-sidebar: 256px;
+  --shell-sidebar-collapsed: 46px;
+  --shell-header: 56px;
+  --shell-header-logo: 256px;      /* 顶栏左侧 logo + 平台名区域宽度 */
+  --shell-tabs: 32px;              /* 页面标签栏高度（Figma tab-bar 1:953） */
+  --shell-content-width: 1120px;   /* 1440 下内容区基准宽（1440-256-32*2），实现必须 flex:1 自适应 */
+  --shell-gutter: 16px;
+  --shell-content-padding-x: 32px; /* 内容区左右 32：Figma 1:733 表格左 288 = 256 + 32 */
+  --shell-content-padding-y: 16px;
+  --context-tabs-height: 55px;     /* 两级页签：上下文标题 / 主 Tab 行高（1:733） */
+  --sub-tabs-height: 32px;         /* 二级页签行高 */
+  --form-anchor-width: 125px;      /* 编辑表单右侧锚点导航宽（1:9825） */
+  --upload-tile-size: 88px;        /* 上传 / 图片方块（1:9825） */
+  --shell-header-bg: var(--brand-6);
+  --shell-sidebar-bottom: 46px;    /* 侧栏底部收起条 */
+
+  /* ---------- 页面内容 ---------- */
+  --content-gap: 16px;
+  --page-header-height: 24px;
+  --page-footer-height: 56px;
+
+  /* ---------- 控件（Figma Button 页：大 36 / 中 32 / 小 28 / 迷你 24） ---------- */
+  --control-h-lg: 36px;
+  --control-h-md: 32px;
+  --control-h-sm: 28px;
+  --control-h-mini: 24px;
+  --control-px: 16px;
+
+  /* ---------- 表格（Figma 1:733：表头 40、行高 40、左右 16、表头底 fill-1） ---------- */
+  --row-height: 40px;
+  --cell-padding-x: 16px;
+  --table-header-bg: var(--gray-1);
+
+  /* ---------- 弹窗（原型默认档位，非 Figma Token） ---------- */
+  --modal-w-confirm: 400px;
+  --modal-w-sm: 600px;
+  --modal-w-md: 760px;
+  --modal-w-lg: 900px;
+  --modal-w-xl: 936px;
+  --modal-header-h: 48px;
+  --modal-footer-h: 64px;
+  --modal-padding: 24px;
+
+  /* ---------- 动效 / 层级 ---------- */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-modal: 1200;
+  --z-toast: 1300;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+  }
+}
+
+/* ---------- 全局基线 ---------- */
+html, body, #root { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-regular);
+  background: var(--color-page-bg);
+}
+
+/* ---------- 占位横幅（业务语义缺失时必须可见标注） ---------- */
+.hd-placeholder-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  border: 1px dashed var(--gray-4);
+  border-radius: var(--radius-sm);
+  background: var(--warning-bg);
+  color: var(--warning-text-on-subtle);
+  font-size: var(--font-caption);
+  line-height: var(--leading-caption);
+}
+
+/* ---------- 数字列（Nunito Sans 600） ---------- */
+.hd-num {
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-num-weight);
+}
+
+/* ---------- 顶栏/主色底上的半透明色（统一 token，业务代码不写 rgba） ---------- */
+:root {
+  --color-on-brand-muted: rgba(255, 255, 255, 0.16);
+  --color-on-brand-hover: rgba(255, 255, 255, 0.28);
+  --color-on-brand-soft: rgba(255, 255, 255, 0.85);
+}
